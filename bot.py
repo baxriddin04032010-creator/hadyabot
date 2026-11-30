@@ -123,5 +123,50 @@ async def get_promo_handler(callback: types.CallbackQuery):
 
     cursor.execute("SELECT id, code FROM promo_codes WHERE is_used = 0 LIMIT 1")
     promo = cursor.fetchone()
-    if
-        
+    if promo:
+        promo_id, code = promo
+        cursor.execute("UPDATE promo_codes SET is_used = 1 WHERE id = ?", (promo_id,))
+        cursor.execute("UPDATE users SET promo_code = ? WHERE user_id = ?", (code, user_id))
+        conn.commit()
+        await callback.answer("Promo-kod berildi!")
+        await callback.message.answer(f"🎉 Tabriklaymiz! Promo-kodingiz:\n\n`{code}`", parse_mode="Markdown")
+    else:
+        await callback.answer("Promo-kodlar tugadi!", show_alert=True)
+        await callback.message.answer("Hozircha promo-kodlar qolmadi.")
+
+    conn.close()
+
+@dp.callback_query(F.data == "get_file")
+async def get_file_handler(callback: types.CallbackQuery):
+    if not await ensure_subscribed(callback):
+        return
+
+    await callback.answer("Fayl yuborilmoqda...")
+    try:
+        doc = FSInputFile(GIFT_FILE_PATH, filename="Sovga_Fayli.pdf")
+        await callback.message.answer_document(document=doc, caption="🎁 Mana sizning sovg‘a faylingiz!")
+    except FileNotFoundError:
+        await callback.message.answer("❌ Fayl topilmadi. `sample.pdf` faylini papkaga joylang.")
+
+# -------------------- ISHGA TUSHIRISH --------------------
+async def health_check(request):
+    return web.Response(text="Bot is running!")
+
+async def start_web_server():
+    app = web.Application()
+    app.router.add_get("/", health_check)
+    runner = web.AppRunner(app)
+    await runner.setup()
+    port = int(os.environ.get("PORT", 8000))
+    site = web.TCPSite(runner, "0.0.0.0", port)
+    await site.start()
+
+async def main():
+    logging.basicConfig(level=logging.INFO)
+    init_db()
+    await start_web_server()
+    await dp.start_polling(bot)
+
+if __name__ == "__main__":
+    asyncio.run(main())
+    
