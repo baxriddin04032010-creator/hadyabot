@@ -10,7 +10,7 @@ from aiogram.types import FSInputFile, InlineKeyboardButton, InlineKeyboardMarku
 # -------------------- SOZLAMALAR --------------------
 BOT_TOKEN = "9119546087:AAHqyFMOsO2KwI2wFDuHydetxxbmVXX873A"
 CHANNEL_ID = "@kgckgkkkggk"        # Yoki -1001234567890
-CHANNEL_URL = "https://t.me/sizning_kanalingiz"
+CHANNEL_URL = "https://t.me/kgckgkkkggk"
 GIFT_FILE_PATH = "sample.pdf"             # Shu papkadagi sovg'a fayli nomi
 
 bot = Bot(token=BOT_TOKEN)
