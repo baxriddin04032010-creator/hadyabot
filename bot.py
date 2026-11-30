@@ -11,7 +11,7 @@ from aiogram.types import FSInputFile, InlineKeyboardButton, InlineKeyboardMarku
 BOT_TOKEN = "9119546087:AAHqyFMOsO2KwI2wFDuHydetxxbmVXX873A"
 CHANNEL_ID = "@kgckgkkkggk"        # Yoki -1001234567890
 CHANNEL_URL = "https://t.me/kgckgkkkggk"
-GIFT_FILE_PATH = "sample.pdf"             # Shu papkadagi sovg'a fayli nomi
+GIFT_FILE_PATH = "IMG_20261107_161130_1794147206574.jpg"             # Shu papkadagi sovg'a fayli nomi
 
 bot = Bot(token=BOT_TOKEN)
 dp = Dispatcher()
