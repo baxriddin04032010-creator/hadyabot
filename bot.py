@@ -1,13 +1,15 @@
 import asyncio
 import logging
+import os
 import sqlite3
+from aiohttp import web
 from aiogram import Bot, Dispatcher, F, types
 from aiogram.filters import CommandStart
 from aiogram.types import FSInputFile, InlineKeyboardButton, InlineKeyboardMarkup
 
 # -------------------- SOZLAMALAR --------------------
-BOT_TOKEN = "9119546087:AAHqyFMOsO2KwI2wFDuHydetxxbmVXX873A"
-CHANNEL_ID = "@kgckgkkkggk"        # Yoki -1001234567890
+BOT_TOKEN = "BOT_TOKENINGIZNI_SHUYERGA_YOZING"
+CHANNEL_ID = "@sizning_kanalingiz"        # Yoki -1001234567890
 CHANNEL_URL = "https://t.me/sizning_kanalingiz"
 GIFT_FILE_PATH = "sample.pdf"             # Shu papkadagi sovg'a fayli nomi
 
@@ -121,36 +123,5 @@ async def get_promo_handler(callback: types.CallbackQuery):
 
     cursor.execute("SELECT id, code FROM promo_codes WHERE is_used = 0 LIMIT 1")
     promo = cursor.fetchone()
-    if promo:
-        promo_id, code = promo
-        cursor.execute("UPDATE promo_codes SET is_used = 1 WHERE id = ?", (promo_id,))
-        cursor.execute("UPDATE users SET promo_code = ? WHERE user_id = ?", (code, user_id))
-        conn.commit()
-        await callback.answer("Promo-kod berildi!")
-        await callback.message.answer(f"🎉 Tabriklaymiz! Promo-kodingiz:\n\n`{code}`", parse_mode="Markdown")
-    else:
-        await callback.answer("Promo-kodlar tugadi!", show_alert=True)
-        await callback.message.answer("Hozircha promo-kodlar qolmadi.")
-
-    conn.close()
-
-@dp.callback_query(F.data == "get_file")
-async def get_file_handler(callback: types.CallbackQuery):
-    if not await ensure_subscribed(callback):
-        return
-
-    await callback.answer("Fayl yuborilmoqda...")
-    try:
-        doc = FSInputFile(GIFT_FILE_PATH, filename="Sovga_Fayli.pdf")
-        await callback.message.answer_document(document=doc, caption="🎁 Mana sizning sovg‘a faylingiz!")
-    except FileNotFoundError:
-        await callback.message.answer("❌ Fayl topilmadi. `sample.pdf` faylini papkaga joylang.")
-
-# -------------------- ISHGA TUSHIRISH --------------------
-async def main():
-    logging.basicConfig(level=logging.INFO)
-    init_db()
-    await dp.start_polling(bot)
-
-if __name__ == "__main__":
-    asyncio.run(main())
+    if
+        
