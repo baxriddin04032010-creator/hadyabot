@@ -8,8 +8,8 @@ from aiogram.filters import CommandStart
 from aiogram.types import FSInputFile, InlineKeyboardButton, InlineKeyboardMarkup
 
 # -------------------- SOZLAMALAR --------------------
-BOT_TOKEN = "BOT_TOKENINGIZNI_SHUYERGA_YOZING"
-CHANNEL_ID = "@sizning_kanalingiz"        # Yoki -1001234567890
+BOT_TOKEN = "9119546087:AAHqyFMOsO2KwI2wFDuHydetxxbmVXX873A"
+CHANNEL_ID = "@kgckgkkkggk"        # Yoki -1001234567890
 CHANNEL_URL = "https://t.me/sizning_kanalingiz"
 GIFT_FILE_PATH = "sample.pdf"             # Shu papkadagi sovg'a fayli nomi
 
